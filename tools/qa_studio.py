@@ -29,7 +29,10 @@ def run(out):
             return x
         def wait(expr):
             for _ in range(90):
-                if J(expr):return
+                try:
+                    if J(expr):return
+                except RuntimeError:
+                    pass  # A reload briefly replaces the JavaScript execution context.
                 time.sleep(.07)
             raise AssertionError(expr+' '+str(J('document.body.innerText.slice(0,500)')))
         def size(w,h):
@@ -42,8 +45,12 @@ def run(out):
         def change(sel,v):J(f'((e)=>{{e.value={json.dumps(v)};e.dispatchEvent(new Event("change",{{bubbles:true}}))}})(document.querySelector({json.dumps(sel)}))')
         def key(k,mod=0):
             for typ in ['rawKeyDown','keyUp']:cdp(ws,'Input.dispatchKeyEvent',{'type':typ,'key':k,'modifiers':mod,'windowsVirtualKeyCode':ord(k.upper()) if len(k)==1 else 46})
+        # CI runners can request reduced motion. Exercise the normal-motion path
+        # explicitly, including the first render that chooses whether to autoplay.
+        cdp(ws,'Emulation.setEmulatedMedia',{'features':[{'name':'prefers-reduced-motion','value':'no-preference'}]})
+        cdp(ws,'Page.reload',{'ignoreCache':True})
         size(1500,950);wait('document.documentElement.dataset.editorReady===\'1\'');J('window.problems=[];onerror=(m)=>problems.push(m);onunhandledrejection=e=>problems.push(e.reason.message)');snap('home')
-        print('videos',J('Array.from(document.querySelectorAll("video"),v=>[v.readyState,v.currentTime,v.videoWidth,v.error?.message])'))
+        print('videos',J('Array.from(document.querySelectorAll("video"),v=>[v.readyState,v.currentTime,v.videoWidth,v.error?.message])'),flush=True)
         before=ps.archive()
         assert J('document.querySelectorAll("[data-theme-id]").length')==13
         wait('Array.from(document.querySelectorAll(".s-tile img")).every(i=>i.naturalWidth===960)')
@@ -139,4 +146,9 @@ def run(out):
 
 if __name__=='__main__':
     path=ROOT/'.tmp/v2/qa';path.mkdir(exist_ok=True,parents=True)
-    with (path/'log.txt').open('w',encoding='utf8') as log,contextlib.redirect_stderr(log):run(path)
+    try:
+        with (path/'log.txt').open('w',encoding='utf8') as log,contextlib.redirect_stderr(log):run(path)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        raise
