@@ -1,6 +1,6 @@
 # 2.2.0 公开源码候选验证记录 / Verification record
 
-日期：2026-12-19（Asia/Shanghai）。环境：Windows 11 x64（构建号 26300）、CPython 3.13.14 x64、Microsoft Edge；项目放在包含中文字符的本地路径。以下为**本地证据**，不等同于 GitHub Actions 或真实屏幕硬件验收。
+日期：2026-12-19（Asia/Shanghai）。本地环境：Windows 11 x64（构建号 26300）、CPython 3.13.14 x64、Microsoft Edge；项目放在包含中文字符的本地路径。以下区分**本地证据**与**GitHub Actions 远端证据**；二者都不等同于真实屏幕硬件验收。
 
 ## 结果摘要
 
@@ -14,7 +14,8 @@
 | 源码 + 锁定环境启动 WebView2 `--check-ui` | **退出码 0** | 13 套素材校验；隔离客户端首次打开、隐藏恢复、草稿/发布版本区分均通过 |
 | 用公开构建脚本生成临时 EXE | 成功（仅测试，不发布） | 111.4 MB；`CArchiveReader` 共 514 条，未发现 `font_*` 资产或 `vendor/` 数据 |
 | 临时 EXE 的隔离 WebView2 `--check-ui` | **退出码 0** | 独立打包产物的启动/隐藏/保存/应用路径验证；未连接物理硬件 |
-| 公开树白名单与归档 | 通过 | 精确允许清单共 162 个文件（60.9 MB）；无已安装 EXE、驱动、字体、DLL、缓存；媒体为 24 MP4 + 26 JPG + 2 JSON；源码归档由初始提交生成并核对，SHA-256 见交付说明 |
+| 公开树白名单与归档 | 通过 | 精确允许清单共 162 个文件（60.9 MB）；无已安装 EXE、驱动、字体、DLL、缓存；媒体为 24 MP4 + 26 JPG + 2 JSON；源码归档由提交生成并核对，SHA-256 见交付说明 |
+| GitHub Actions 远端 CI | **通过** | [run 50364231511](https://github.com/Helamon/ScreenDash/actions/runs/50364231511)，代码提交 `2737a5f`：`Offline, mock and real browser tests` 与 `Package smoke test (never uploaded)` 均为 success；后者仅在 runner 上验证构建和启动，不上传 EXE |
 
 ## 具体做了什么
 
@@ -40,7 +41,7 @@
 
 ## 没有声称完成的事
 
-- **没有推送公开仓库、创建 GitHub Release、创建 tag 或执行真实 GitHub Actions。** 工作流经过本地静态检查，但远端第一次运行仍需你推送后确认。
+- **公开仓库已推送，远端 CI 已实测通过；没有创建 GitHub Release、tag 或上传 EXE。** `2737a5f6f208a1dc7e70ccc2b310a4af666ee68e` 的两次 CI 任务均成功：离线/mock/真实 Edge 验收，以及无字体/驱动/传感器的临时 PyInstaller 构建和隔离 WebView2 自检。随后仅补充本验证记录，不改变已验收代码。
 - **没有连接真实屏幕、安装/卸载或修改驱动、做 USB 吞吐/帧率/重连实机测量。** 协议与设备测试用模拟对象；此前原项目做过本地 Windows 开发，但不能替代本次公开版的新实机验收。
 - **没有对每个 Windows 硬件配置、GPU、海量用户媒体编码或屏幕型号做兼容保证。** 支持范围仅为文档列出的 Windows x64/MS912x 目标。
 - **没有发布 Windows EXE。** PyAV/FFmpeg 的未解决许可问题见[二进制分发核查](BINARY-DISTRIBUTION.md)，不能将本地通过 UI 检验误写成已获再分发许可。
