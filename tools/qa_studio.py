@@ -134,8 +134,20 @@ def run(out):
         click('[data-filter="回收站"]');click('[data-work-action=restore-work]');ready();assert len(ps.pages)==8
         click('[data-work-action=delete]');confirm();click('[data-filter="回收站"]');click('[data-work-action=purge-work]');confirm();assert not ps.export()['deletedWorks']
         assert ps.export()['livePages']==initial and ps.revision==before['revision']
-        click('[data-nav=explore]');click('[data-filter="我的主题"]');click('[data-target=all]');click('[data-act=publish]');ready()
-        assert ps.revision==before['revision']+1 and all(ps.export()['livePages'][k]['background']==theme['pages'][k]['background'] for k in initial)
+        click('[data-nav=explore]');click('[data-filter="我的主题"]');click('[data-target=all]')
+        chosen=J('document.querySelector(".selected [data-theme-id]").dataset.themeId')
+        expected=next(t for t in svc.themes.read()['personalThemes'] if t['id']==chosen)
+        click('[data-act=publish]')
+        # The DOM can be briefly ready before the POST response reaches the store.
+        # Observe the durable revision itself instead of assuming click+repaint == commit.
+        for _ in range(120):
+            if ps.revision!=before['revision']:break
+            time.sleep(.07)
+        ready()
+        actual=ps.export()
+        assert ps.revision==before['revision']+1 and all(actual['livePages'][k]['background']==expected['pages'][k]['background'] for k in initial), (
+            chosen,before['revision'],actual['revision'],
+            {k:(actual['livePages'][k]['background'],expected['pages'][k]['background']) for k in initial if actual['livePages'][k]['background']!=expected['pages'][k]['background']})
         assert not J('problems'),J('problems');print('E2E PASS: theme create/edit/favorite/restore/import/purge, work delete/restore/purge, independent pair publish',len(ps.pages),'works; temp state only.')
         ws.close()
     finally:
