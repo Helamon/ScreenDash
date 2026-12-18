@@ -1,0 +1,30 @@
+name: 体验建议 / Feature or experience idea
+description: 提一个让双屏创作更有趣、更清楚或更美的建议
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: 你想完成什么 / User goal
+      description: 先讲场景与阻碍，而不是只给实现名称。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你的建议 / Proposed experience
+      description: 可附草图、参考流程或竞品观察；不要提交未获授权的原图或私有内容。
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 更偏哪方面？
+      options: ["视觉/审美", "创作与编辑", "主题与素材", "设备可靠性", "性能/无障碍", "文档与贡献体验", "其他"]
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: 代价或取舍 / Tradeoffs
+      description: 会影响已有作品、兼容性、许可或运行依赖吗？可选。

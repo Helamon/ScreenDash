@@ -1,0 +1,149 @@
+[
+  {
+    "id": "DiskInfoToolkit",
+    "version": "1.1.2",
+    "package_sha256": "a997f0b3701e20b2ab9296e07ee4f74f877e75015277fb6bd314ade1e2c4db13",
+    "member": "lib/net472/DiskInfoToolkit.dll",
+    "dll_sha256": "1acbf51b3c10c51c986cf43021680d34a2e38d9a5ba652bcfa9a1b5f7fc09800"
+  },
+  {
+    "id": "HidSharp",
+    "version": "2.6.4",
+    "package_sha256": "cf55d4b4d7b42dc1d8496b7b592ba00d1ecd48a70bc07bd8dabd3e9976d108e7",
+    "member": "lib/netstandard2.0/HidSharp.dll",
+    "dll_sha256": "79f2bc8ddff102e6dbede84b2c211a3aea2ed675bf762fa0f02ecb65f61ee812"
+  },
+  {
+    "id": "LibreHardwareMonitorLib",
+    "version": "0.9.6",
+    "package_sha256": "60db5e0d9135f4658b385cae139d3b9eaeac0a8e867d322d20b5dbe4c4039197",
+    "member": "runtimes/win-x64/lib/net472/LibreHardwareMonitorLib.dll",
+    "dll_sha256": "6ebc194316536ba61af5be24508ad9fcbb2ecc685e716c12e787c79530f66bf0"
+  },
+  {
+    "id": "Microsoft.Bcl.AsyncInterfaces",
+    "version": "10.0.3",
+    "package_sha256": "fb04dc99ccd40f5a929e7599d668a28ebeb6fe095c45b35646911987f3815368",
+    "member": "lib/net462/Microsoft.Bcl.AsyncInterfaces.dll",
+    "dll_sha256": "bda069b17261a50f36b3a79a88b0243d7b9f6508725598adf88d42471977720e"
+  },
+  {
+    "id": "Microsoft.Bcl.HashCode",
+    "version": "6.0.0",
+    "package_sha256": "f3b9b2bab0bf8cc717d5fdf6d7aee3ec54e36d9e85bd41347acae161319cbd6b",
+    "member": "lib/net462/Microsoft.Bcl.HashCode.dll",
+    "dll_sha256": "3a4e851ee5fc0f6182aa5a3d65dc56fcd6979b65334b5c3b92fbdc791457c0ab"
+  },
+  {
+    "id": "RAMSPDToolkit-NDD",
+    "version": "1.4.2",
+    "package_sha256": "57c893824a68c71538055f242586616d4205a671c300897c21b2a6f88270ce64",
+    "member": "lib/net472/RAMSPDToolkit-NDD.dll",
+    "dll_sha256": "b6882354c7c8ec186617e421507743dbfae09c5c1fc24cef76a1d0c0c26651de"
+  },
+  {
+    "id": "System.Buffers",
+    "version": "4.6.1",
+    "package_sha256": "b00451e91d016fbec091ad1e361f3a7015e1d91d4047f7e48a74455b2a673d79",
+    "member": "lib/net462/System.Buffers.dll",
+    "dll_sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+  },
+  {
+    "id": "System.CodeDom",
+    "version": "10.0.3",
+    "package_sha256": "73d9c89360a596c93c07ca214f014cdfb2c1d940ed36da2afcee7ec99116f8a0",
+    "member": "lib/net462/System.CodeDom.dll",
+    "dll_sha256": "e9bca8ecab5f02df389ee4b306c32a93d7822b524a6eca90e449e13d4b4283a3"
+  },
+  {
+    "id": "System.Collections.Immutable",
+    "version": "10.0.3",
+    "package_sha256": "e8b95d3ea703f97d78d0bce1987b07303e5fa26d718abe00b68f226d7459b02b",
+    "member": "lib/net462/System.Collections.Immutable.dll",
+    "dll_sha256": "8c0f09a8b1fd730da3f3d2c4c831cdd76e3fca6bc588523d8f7eacf16d5a24e9"
+  },
+  {
+    "id": "System.Formats.Nrbf",
+    "version": "10.0.3",
+    "package_sha256": "02c0d75c3d6df96b2c81489eb63d8aeb09a090442a6337bfca4f4fffcf258809",
+    "member": "lib/net462/System.Formats.Nrbf.dll",
+    "dll_sha256": "27514fbffb0776c37ede88ec371310844f7bec55a017627aad60180f268769e4"
+  },
+  {
+    "id": "System.IO.Pipelines",
+    "version": "10.0.3",
+    "package_sha256": "f8bb0795a50530555beb453b18572f0f597b22911c8dd9b5f88c3683eaab5229",
+    "member": "lib/net462/System.IO.Pipelines.dll",
+    "dll_sha256": "52a813c62932462d8f070f001acd1f264c0766a11a78c6d3c4f81ee3b1d67223"
+  },
+  {
+    "id": "System.Management",
+    "version": "10.0.2",
+    "package_sha256": "bb40e7e33254bd2a5fb66b6f476e1e9ea28f0f1c403172696afdbfb1f8b06221",
+    "member": "lib/netstandard2.0/System.Management.dll",
+    "dll_sha256": "6e0591c85d858bba59e9b16b7c00019ebdbe8f5d0321dd9cede35965dbf2891b"
+  },
+  {
+    "id": "System.Memory",
+    "version": "4.6.3",
+    "package_sha256": "26078aeb758c9ae985e8bf851f973026061da6a5eb4837204d0c2d2204c72955",
+    "member": "lib/netstandard2.0/System.Memory.dll",
+    "dll_sha256": "9052f3b6f64b7b70e54fa417e46027de1320de0713881fccbcb427ecedda287a"
+  },
+  {
+    "id": "System.Numerics.Vectors",
+    "version": "4.5.0",
+    "package_sha256": "a9d49320581fda1b4f4be6212c68c01a22cdf228026099c20a8eabefcf90f9cf",
+    "member": "lib/net46/System.Numerics.Vectors.dll",
+    "dll_sha256": "1d3ef8698281e7cf7371d1554afef5872b39f96c26da772210a33da041ba1183"
+  },
+  {
+    "id": "System.Reflection.Metadata",
+    "version": "10.0.3",
+    "package_sha256": "583d52272041ec1c4ad927a42a3905226e64adb2c4b2188293485a9ced64a045",
+    "member": "lib/net462/System.Reflection.Metadata.dll",
+    "dll_sha256": "6c1fe5d140f0f21fac0eea7b1d3e3bc2526c0027e857bcf5227af722a9b32a0d"
+  },
+  {
+    "id": "System.Resources.Extensions",
+    "version": "10.0.3",
+    "package_sha256": "445df4ab07eaea111ffc6b8127716fff9f3e3300fbf6e249d429ffcec9184751",
+    "member": "lib/net462/System.Resources.Extensions.dll",
+    "dll_sha256": "c3748f17d2f5209cc795a88ad4946c12c3f6ef73b3015dc92c43f932a342b17c"
+  },
+  {
+    "id": "System.Runtime.CompilerServices.Unsafe",
+    "version": "6.1.2",
+    "package_sha256": "5f6a7f53af3465f92beb6da873ebe0e496206c313313b98badee4355a6b25937",
+    "member": "lib/net462/System.Runtime.CompilerServices.Unsafe.dll",
+    "dll_sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+  },
+  {
+    "id": "System.Text.Encodings.Web",
+    "version": "10.0.3",
+    "package_sha256": "4ee3923df8bd75f1671ef1f9fbecc88b7d09a51111a77e471699b64743565009",
+    "member": "lib/net462/System.Text.Encodings.Web.dll",
+    "dll_sha256": "43e6dfb4aa333848be5066dcb3d490afc417d0f896aada2f17b5db5fcbb819fc"
+  },
+  {
+    "id": "System.Text.Json",
+    "version": "10.0.3",
+    "package_sha256": "13580f1cc02e936b51e1cc927027ec4a50c37ab8652c040251964c881c88935f",
+    "member": "lib/net462/System.Text.Json.dll",
+    "dll_sha256": "7a7f2e0b942782739551b37546efc842f53c7fce3a8f0f56ad45a5cf78e2c214"
+  },
+  {
+    "id": "System.Threading.AccessControl",
+    "version": "10.0.3",
+    "package_sha256": "9f4f28238e13c6cc47b789a4a1d5647997747594dfcfd45c1526f9b671cde073",
+    "member": "lib/netstandard2.0/System.Threading.AccessControl.dll",
+    "dll_sha256": "4bb08902f3dd84d1efa7ff999d5e958d84f6361952aabe58f017942f774cf54e"
+  },
+  {
+    "id": "System.Threading.Tasks.Extensions",
+    "version": "4.6.3",
+    "package_sha256": "1abc92c7517a021ead7e79d0b7f3c70be75bce0fac7cfe3b38e157d32245ff1a",
+    "member": "lib/net462/System.Threading.Tasks.Extensions.dll",
+    "dll_sha256": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca"
+  }
+]

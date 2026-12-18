@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-and-browser-tests:
+    name: Offline, mock and real browser tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13.14"
+          architecture: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+      - name: Install hash-locked dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r requirements-bootstrap.txt
+          python -m pip install --disable-pip-version-check --require-hashes --no-build-isolation -r requirements-dev.txt
+          python -m pip check
+      - name: Windows offline regression
+        run: python -X utf8 -B -m pytest tests -q
+      - name: Editor geometry, static and mock-server checks
+        run: node tools/test_editor_js.mjs
+      - name: Headless Edge real-interface acceptance (disposable data)
+        run: python -X utf8 -B tools/qa_studio.py
+
+  packaging-smoke-no-upload:
+    name: Package smoke test (never uploaded)
+    needs: offline-and-browser-tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13.14"
+          architecture: x64
+      - name: Install hash-locked dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r requirements-bootstrap.txt
+          python -m pip install --disable-pip-version-check --require-hashes --no-build-isolation -r requirements-dev.txt
+          python -m pip check
+      - name: Build local verification executable without fonts, drivers or sensors
+        run: python -X utf8 -B tools/build.py --desktop --name ScreenDashCI
+      - name: Check disposable WebView2 startup
+        shell: pwsh
+        run: |
+          & .\dist\ScreenDashCI.exe --check-ui
+          if ($LASTEXITCODE -ne 0) { throw "Isolated desktop check failed: $LASTEXITCODE" }
+          Write-Output "Isolated desktop startup passed. No EXE is uploaded by this workflow."

@@ -1,0 +1,48 @@
+name: 缺陷报告 / Bug report
+description: 可复现的界面、创作、保存或设备问题
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先隐藏个人目录、作品、序列号、密钥和日志中的个人信息。安全漏洞请走私密报告，不要发在这里。本仓库暂不发布已编译 EXE；请说明你从源码启动的方式。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 发生了什么 / What happened
+      description: 期望结果与实际结果，以及影响范围。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小复现步骤 / Steps to reproduce
+      placeholder: "1. 启动 ...\n2. 点击 ...\n3. 看到 ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本与提交 / Version or commit
+      placeholder: "2.2.0 / commit hash"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境 / Environment
+      description: Windows 版本、显示缩放、Edge/WebView2、Python、启动方式。硬件问题请去掉序列号并说明型号/驱动状态。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 已匿名的证据 / Sanitized evidence
+      description: 仅在有帮助时附截图或最短日志；不要上传完整本地配置或备份。
+  - type: dropdown
+    id: device
+    attributes:
+      label: 与物理屏幕有关吗？
+      options: ["否，离线创作/界面即可复现", "是，但只在离线模拟看到", "是，涉及实际 USB 设备"]
+    validations:
+      required: true
