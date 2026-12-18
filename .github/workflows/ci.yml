@@ -62,6 +62,7 @@ jobs:
       - name: Check disposable WebView2 startup
         shell: pwsh
         run: |
-          & .\dist\ScreenDashCI.exe --check-ui
-          if ($LASTEXITCODE -ne 0) { throw "Isolated desktop check failed: $LASTEXITCODE" }
+          # This is a GUI-subsystem executable: `&` returns before it exits.
+          $check = Start-Process -FilePath .\dist\ScreenDashCI.exe -ArgumentList '--check-ui' -PassThru -Wait
+          if ($check.ExitCode -ne 0) { throw "Isolated desktop check failed: $($check.ExitCode)" }
           Write-Output "Isolated desktop startup passed. No EXE is uploaded by this workflow."
